@@ -2,8 +2,8 @@ import React, { useState } from 'react'
 import QuestionsCard from './07-QuestionsCard'
 // immer: immer库，实现state的修改
 // lodash: 一个工具库，提供了很多常用的函数,随机数
-import _, { set } from 'lodash'
-import { produce } from 'immer'
+import _ from 'lodash'
+// import { produce } from 'immer'
 const List: React.FC = () => {
   // 问卷列表数据源
   // ref()/reactive
