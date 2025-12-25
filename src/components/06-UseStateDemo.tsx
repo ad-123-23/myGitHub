@@ -1,4 +1,6 @@
 import { useState } from 'react'
+// 1.安装immer包:npm i immer
+// 2.导入immer包
 import { produce } from 'immer'
 
 export default function Demo() {
@@ -9,11 +11,11 @@ export default function Demo() {
   const [arr, setArr] = useState([1, 2, 3])
   //state是不可变数据，不能直接修改state，只能通过setState更新state
   const doClick = () => {
-    // obj.age = 26//不能直接修改state
     // setObj({
     //   ...obj,
     //   age: 26
     // })
+    // 3.使用immer包更新state
     setObj(
       produce(obj, (draft) => {
         draft.age = 26
@@ -21,7 +23,6 @@ export default function Demo() {
       })
     )
   }
-
   const doArr = () => {
     // arr.push(4)//不能直接修改state
     // setArr(arr.push(4)) //不可以，返回值是4

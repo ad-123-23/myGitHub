@@ -1,5 +1,8 @@
-import React, { useRef, useState } from 'react'
+import React, { useState } from 'react'
 import QuestionsCard from './07-QuestionsCard'
+// immer: immer库，实现state的修改
+// lodash: 一个工具库，提供了很多常用的函数,随机数
+import _ from 'lodash'
 const List: React.FC = () => {
   // 问卷列表数据源
   // ref()/reactive
@@ -48,27 +51,28 @@ const List: React.FC = () => {
       isPublished: false
     }
   ])
-  const [title, setTitle] = useState('111')
-  const titleRef = useRef<HTMLInputElement>(null)
-  const handleChange1 = () => {
-    console.log((titleRef.current as HTMLInputElement).value)
-    // console.log(titleRef.current && titleRef.current.value)
-  }
-  // 处理输入框的变化
+  const [title, setTitle] = useState('')
+  // 受控组件：处理输入框的变化
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setTitle(e.target.value)
   }
   // 新增问卷-通过数组的concat方法实现
   const addQuestion = () => {
-    console.log('新增问卷')
-    const rId = Math.random().toString().slice(-2)
+    // 非空判断
+    if (!title) {
+      alert('请输入问卷标题')
+      return
+    }
+    // const rId = Math.random().toString().slice(-2)
+    const rId = _.uniqueId('qq')
     const newQuestion = {
-      id: 'q' + rId,
-      title: '问卷' + rId,
+      id: rId,
+      title: title + ' ' + rId,
       isPublished: false
     }
-    // setList([...list, newQuestion])
     setList(list.concat(newQuestion))
+    // 清空输入框
+    setTitle('')
   }
   // 删除问卷---通过数组的filter方法实现
   const deleteQuestion = (id: string) => {
@@ -94,11 +98,11 @@ const List: React.FC = () => {
     // setList(newList)
     setList(list.map((item) => (item.id === id ? { ...item, isPublished: true } : item)))
   }
+
   return (
     <div className="list-page">
       <h1>问卷列表</h1>
-      {/* 非受控组件 */}
-      <input type="text" placeholder="请输入问卷标题" ref={titleRef} onChange={handleChange1} />
+
       {/* 受控组件 */}
       <input type="text" placeholder="请输入问卷标题" value={title} onChange={handleChange} />
       <button onClick={addQuestion}>新增问卷</button>
