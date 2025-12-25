@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useRef, useState } from 'react'
 import QuestionsCard from './07-QuestionsCard'
 const List: React.FC = () => {
   // 问卷列表数据源
@@ -48,6 +48,16 @@ const List: React.FC = () => {
       isPublished: false
     }
   ])
+  const [title, setTitle] = useState('111')
+  const titleRef = useRef<HTMLInputElement>(null)
+  const handleChange1 = () => {
+    console.log((titleRef.current as HTMLInputElement).value)
+    // console.log(titleRef.current && titleRef.current.value)
+  }
+  // 处理输入框的变化
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setTitle(e.target.value)
+  }
   // 新增问卷-通过数组的concat方法实现
   const addQuestion = () => {
     console.log('新增问卷')
@@ -87,6 +97,10 @@ const List: React.FC = () => {
   return (
     <div className="list-page">
       <h1>问卷列表</h1>
+      {/* 非受控组件 */}
+      <input type="text" placeholder="请输入问卷标题" ref={titleRef} onChange={handleChange1} />
+      {/* 受控组件 */}
+      <input type="text" placeholder="请输入问卷标题" value={title} onChange={handleChange} />
       <button onClick={addQuestion}>新增问卷</button>
       <ul>
         {list.map((item) => {
