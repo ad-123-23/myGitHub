@@ -5,11 +5,13 @@ type QuestionsCardProps = {
   id: string
   title: string
   isPublished: boolean
+  createTime: string
+  like: number
   deleteQuestion: (id: string) => void
   publishQuestion: (id: string) => void
 }
 const QuestionsCard: React.FC<QuestionsCardProps> = (props: QuestionsCardProps) => {
-  const { id, title, isPublished, deleteQuestion, publishQuestion } = props
+  const { id, title, isPublished, createTime, like, deleteQuestion, publishQuestion } = props
   // 处理删除问卷
   const handleDelete = (id: string) => {
     // console.log('删除问卷', id)
@@ -28,6 +30,8 @@ const QuestionsCard: React.FC<QuestionsCardProps> = (props: QuestionsCardProps) 
       ) : (
         <span style={{ color: 'red' }}>未发布</span>
       )}{' '}
+      <strong>{createTime}</strong>
+      <em>{like}</em>
       <button onClick={() => handlePublish(id)}>发布问卷</button>
       {/* <button onClick={handleDelete(id)}>删除问卷</button> */}
       {/* 子传父:通过回调函数实现 */}

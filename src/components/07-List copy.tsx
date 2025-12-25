@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react'
+import React, { useState } from 'react'
 import QuestionsCard from './07-QuestionsCard'
 const List: React.FC = () => {
   // 问卷列表数据源

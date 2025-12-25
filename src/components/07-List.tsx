@@ -2,7 +2,8 @@ import React, { useState } from 'react'
 import QuestionsCard from './07-QuestionsCard'
 // immer: immer库，实现state的修改
 // lodash: 一个工具库，提供了很多常用的函数,随机数
-import _ from 'lodash'
+import _, { set } from 'lodash'
+import { produce } from 'immer'
 const List: React.FC = () => {
   // 问卷列表数据源
   // ref()/reactive
@@ -33,22 +34,30 @@ const List: React.FC = () => {
     {
       id: 'q1',
       title: '问卷1',
-      isPublished: true
+      isPublished: true,
+      createTime: '2025-09-01',
+      like: 500
     },
     {
       id: 'q2',
       title: '问卷2',
-      isPublished: false
+      isPublished: false,
+      createTime: '2024-09-02',
+      like: 100
     },
     {
       id: 'q3',
       title: '问卷3',
-      isPublished: true
+      isPublished: true,
+      createTime: '2025-10-03',
+      like: 50
     },
     {
       id: 'q4',
       title: '问卷4',
-      isPublished: false
+      isPublished: false,
+      createTime: '2022-10-04',
+      like: 800
     }
   ])
   const [title, setTitle] = useState('')
@@ -67,42 +76,47 @@ const List: React.FC = () => {
     const rId = _.uniqueId('qq')
     const newQuestion = {
       id: rId,
-      title: title + ' ' + rId,
-      isPublished: false
+      title: title,
+      isPublished: false,
+      createTime: new Date().toLocaleDateString(),
+      like: _.random(100, 1000)
     }
-    setList(list.concat(newQuestion))
+    setList([...list, newQuestion])
     // 清空输入框
     setTitle('')
   }
   // 删除问卷---通过数组的filter方法实现
   const deleteQuestion = (id: string) => {
-    // console.log('父组件的删除问卷', id)
-    // const newList = list.filter((item) => item.id !== id)
-    // list.splice(
-    //   list.findIndex((item) => item.id === id),
-    //   1
-    // )
     const newList = list.filter((item) => item.id !== id)
     setList(newList)
-    // console.log('删除后的问卷列表', newList)
   }
   // 发布问卷---通过数组的map方法实现
   const publishQuestion = (id: string) => {
-    console.log('发布问卷', id)
-    // const newList = list.map((item) => {
-    //   if (item.id === id) {
-    //     return { ...item, isPublished: true }
-    //   }
-    //   return item
-    // })
-    // setList(newList)
     setList(list.map((item) => (item.id === id ? { ...item, isPublished: true } : item)))
   }
 
+  // 排序
+  const sortQuestions = (type: 'createTime' | 'like') => {
+    // 方式一：使用immer库的produce函数实现
+    // setList(
+    //   produce((draft) => {
+    //     draft.sort((a, b) => {
+    //       if (type === 'createTime') {
+    //         return new Date(b.createTime).getTime() - new Date(a.createTime).getTime()
+    //       } else {
+    //         return b.like - a.like
+    //       }
+    //     })
+    //   })
+    // )
+    // 方式二：_.orderBy()
+    setList(_.orderBy(list, [type], ['desc']))
+  }
   return (
     <div className="list-page">
       <h1>问卷列表</h1>
-
+      <button onClick={() => sortQuestions('createTime')}>最新</button>
+      <button onClick={() => sortQuestions('like')}>最热</button>
       {/* 受控组件 */}
       <input type="text" placeholder="请输入问卷标题" value={title} onChange={handleChange} />
       <button onClick={addQuestion}>新增问卷</button>
