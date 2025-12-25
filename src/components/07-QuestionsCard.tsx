@@ -1,17 +1,36 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import './07-questionsCard.css'
 // 问卷卡片组件
 type QuestionsCardProps = {
   id: string
   title: string
   isPublished: boolean
-  createTime: string
-  like: number
+  createTime?: string
+  like?: number
   deleteQuestion: (id: string) => void
   publishQuestion: (id: string) => void
 }
 const QuestionsCard: React.FC<QuestionsCardProps> = (props: QuestionsCardProps) => {
   const { id, title, isPublished, createTime, like, deleteQuestion, publishQuestion } = props
+
+  useEffect(() => {
+    console.log('在QuestionsCard渲染完成时候，执行的方法', id)
+
+    return () => {
+      console.log('在QuestionsCard组件销毁时候，执行的方法', id)
+    }
+  }, [id])
+  // 1. 渲染时开启一个定时器
+  // useEffect(() => {
+  //   const timer = setInterval(() => {
+  //     console.log('定时器执行中...')
+  //   }, 1000)
+  //   console.log(timer)
+  //   return () => {
+  //     // 清除副作用(组件卸载时)
+  //     clearInterval(timer)
+  //   }
+  // }, [])
   // 处理删除问卷
   const handleDelete = (id: string) => {
     // console.log('删除问卷', id)

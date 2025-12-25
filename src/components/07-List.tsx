@@ -1,10 +1,19 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import QuestionsCard from './07-QuestionsCard'
 // immer: immer库，实现state的修改
 // lodash: 一个工具库，提供了很多常用的函数,随机数
 import _ from 'lodash'
+import './07-List.css'
 // import { produce } from 'immer'
 const List: React.FC = () => {
+  // console.log('在组件渲染完成时候，发送一次ajax请求获取数据')
+  useEffect(() => {
+    console.log('在组件渲染完成时候，发送一次ajax发送请求')
+    return () => {
+      console.log('在组件销毁时候，执行的方法')
+    }
+  }, [])
+
   // 问卷列表数据源
   // ref()/reactive
   // const list = [
@@ -60,6 +69,11 @@ const List: React.FC = () => {
       like: 800
     }
   ])
+
+  // useEffect(() => {
+  //   console.log('初次渲染时候或者当list发生改变时，执行的方法')
+  // }, [list])
+
   const [title, setTitle] = useState('')
   // 受控组件：处理输入框的变化
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -96,7 +110,10 @@ const List: React.FC = () => {
   }
 
   // 排序
+  // 保存类型
+  const [type, setType] = useState('')
   const sortQuestions = (type: 'createTime' | 'like') => {
+    setType(type)
     // 方式一：使用immer库的produce函数实现
     // setList(
     //   produce((draft) => {
@@ -115,8 +132,18 @@ const List: React.FC = () => {
   return (
     <div className="list-page">
       <h1>问卷列表</h1>
-      <button onClick={() => sortQuestions('createTime')}>最新</button>
-      <button onClick={() => sortQuestions('like')}>最热</button>
+      <button
+        onClick={() => sortQuestions('createTime')}
+        className={type === 'createTime' ? 'sort-btn-active' : ''}
+      >
+        最新
+      </button>
+      <button
+        onClick={() => sortQuestions('like')}
+        className={type === 'like' ? 'sort-btn-active' : ''}
+      >
+        最热
+      </button>
       {/* 受控组件 */}
       <input type="text" placeholder="请输入问卷标题" value={title} onChange={handleChange} />
       <button onClick={addQuestion}>新增问卷</button>
@@ -126,6 +153,8 @@ const List: React.FC = () => {
             <QuestionsCard
               key={item.id}
               {...item}
+              createTime={item.createTime}
+              like={item.like}
               deleteQuestion={deleteQuestion}
               publishQuestion={publishQuestion}
             />
