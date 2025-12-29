@@ -1,9 +1,12 @@
 import { useState } from 'react'
-import './index.css'
-// 1.安装classnames
-// 2.导入classnames
-// import classNames from 'classnames'
+
+// 1.安装sass：npm i sass
+// 2.将css文件改为.module.scss
+// 3.导入sass文件
+import styles from './index.module.scss'
 import { clsx } from 'clsx'
+import Detail from './Detail'
+
 type ListItem = { id: number; name: string; age: number }
 export default function StyleDemo() {
   const [list, setList] = useState<ListItem[]>([
@@ -15,6 +18,7 @@ export default function StyleDemo() {
   return (
     <div>
       <h1>样式演示</h1>
+      <Detail />
       <div style={{ color: 'red', fontSize: '40px' }}>内联样式演示</div>
       <div className="red-text">className样式演示</div>
       <button onClick={() => setList([...list, { id: list.length + 1, name: '新增用户', age: 0 }])}>
@@ -36,14 +40,13 @@ export default function StyleDemo() {
           //     }
           //   )
           // 4.使用clsx库动态切换类名
-          const publishedClassName = clsx('list-item', { 'list-item-active': item.age >= 18 })
+          const publishedClassName = clsx(styles['list-item'], {
+            [styles['list-item-active']]: item.age >= 18
+          })
+
           return (
             <li className={publishedClassName} key={item.id}>
-              {/* // <li
-            //   className={item.age >= 18 ? 'list-item list-item-active' : 'list-item'}
-            //   key={item.id}
-            // > */}
-              {item.name} - {item.age}岁
+              {item.name} - <span className={styles['red-text']}>{item.age}岁</span>
             </li>
           )
         })}

@@ -8,8 +8,13 @@ import Board from '../pages/Board'
 import About from '../pages/About'
 import NotFound from '../pages/NotFound'
 import StyleDemo from '../pages/StyleDemo'
+import StyledComponentsDemo from '../pages/StyledComponentsDemo'
 
 const router = createBrowserRouter([
+  {
+    path: '/styled-components-demo',
+    element: <StyledComponentsDemo />
+  },
   {
     path: '/style-demo',
     element: <StyleDemo />
