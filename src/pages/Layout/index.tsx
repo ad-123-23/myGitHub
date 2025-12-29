@@ -7,7 +7,9 @@ export default function Layout() {
       <header>Layout头部</header>
       <main>
         <aside>
-          <Link to="/board">看板</Link>
+          <Link to="/board" replace>
+            看板
+          </Link>
           <br />
           <Link to="/about">关于</Link>
         </aside>

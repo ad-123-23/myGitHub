@@ -6,8 +6,14 @@ import Article from '../pages/Article'
 import Layout from '../pages/Layout'
 import Board from '../pages/Board'
 import About from '../pages/About'
+import NotFound from '../pages/NotFound'
+import StyleDemo from '../pages/StyleDemo'
 
 const router = createBrowserRouter([
+  {
+    path: '/style-demo',
+    element: <StyleDemo />
+  },
   {
     path: '/',
     element: <Layout />,
@@ -28,13 +34,16 @@ const router = createBrowserRouter([
   },
   {
     path: '/login',
-    //vue:component:<Login/>
     element: <Login />
   },
   {
     // 2.params传参方式
     path: '/article/:id/:title',
     element: <Article />
+  },
+  {
+    path: '*',
+    element: <NotFound />
   }
 ])
 
