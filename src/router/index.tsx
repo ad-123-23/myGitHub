@@ -9,8 +9,18 @@ import About from '../pages/About'
 import NotFound from '../pages/NotFound'
 import StyleDemo from '../pages/StyleDemo'
 import StyledComponentsDemo from '../pages/StyledComponentsDemo'
+import UseRefDemo from '../pages/UseRefDemo'
+import UseMemoDemo from '../pages/UseMemoDemo'
 
 const router = createBrowserRouter([
+  {
+    path: '/UseMemoDemo',
+    element: <UseMemoDemo />
+  },
+  {
+    path: '/useRefDemo',
+    element: <UseRefDemo />
+  },
   {
     path: '/styled-components-demo',
     element: <StyledComponentsDemo />

@@ -8,6 +8,11 @@ export default function StyledComponentsDemo() {
   const { count } = useAppSelector((state) => state.counter)
   const dispatch = useAppDispatch()
   const { channels } = useAppSelector((state) => state.channel)
+  // if(true){
+  // useEffect(() => {
+  //   if()
+  // }, []) //错误
+  // }
   // 3. 获取dispatch方法
   useEffect(() => {
     dispatch(fetchChannels())
