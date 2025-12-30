@@ -8,16 +8,25 @@ const counterStore = createSlice({
   // 用于创建的 reducer，同步代码
   reducers: {
     increment: (state) => {
+      // console.log('increment', action)
       state.count++
     },
     decrement: (state) => {
       state.count--
+    },
+    add(state, action) {
+      // console.log('add', action)
+      state.count += action.payload
+    },
+    minus(state, action) {
+      // console.log('minus', action)
+      state.count -= action.payload
     }
   }
 })
 
 // 导出 action,供react组件使用
-export const { increment, decrement } = counterStore.actions
+export const { increment, decrement, add, minus } = counterStore.actions
 
 // 导出 reducer，供store使用
 export default counterStore.reducer
