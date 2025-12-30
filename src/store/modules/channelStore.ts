@@ -1,19 +1,16 @@
 import { createSlice } from '@reduxjs/toolkit'
 import type { Dispatch } from 'redux'
 import axios from 'axios'
-export interface Channel {
+type Channel = {
   id: number
   name: string
 }
-
-interface ChannelState {
+type ChannelState = {
   channels: Channel[]
-  // 其他可能的状态属性
 }
 const initialState: ChannelState = {
   channels: []
 }
-
 const channelStore = createSlice({
   name: 'channel',
   initialState: initialState,
@@ -29,7 +26,7 @@ export const { setChannels } = channelStore.actions
 const fetchChannels = () => {
   return async (dispatch: Dispatch) => {
     const res = await axios.get('https://geek.itheima.net/v1_0/channels')
-    console.log('fetchChannels', res.data.data.channels)
+    // console.log('fetchChannels', res.data.data.channels)
     dispatch(setChannels(res.data.data.channels))
   }
 }

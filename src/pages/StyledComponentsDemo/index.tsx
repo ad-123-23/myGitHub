@@ -1,16 +1,14 @@
-import { useSelector, useDispatch } from 'react-redux'
+// import { useSelector, useDispatch } from 'react-redux'
 import { increment, decrement, add, minus } from '../../store/modules/counterStore'
 import { fetchChannels } from '../../store/modules/channelStore'
 import { useEffect } from 'react'
-import type { RootState, AppDispatch } from '../../store'
-export default function StyledComponentsDemo() {
-  // 4从store中获取count状态
-  // type stateType = { counter: { count: number } }
+import { useAppDispatch, useAppSelector } from '../../store'
 
-  const { count } = useSelector((state: RootState) => state.counter)
-  const dispatch = useDispatch<AppDispatch>()
-  const { channels } = useSelector((state: RootState) => state.channel)
-  console.log('channels:', channels)
+export default function StyledComponentsDemo() {
+  const { count } = useAppSelector((state) => state.counter)
+  const dispatch = useAppDispatch()
+  const { channels } = useAppSelector((state) => state.channel)
+  // 3. 获取dispatch方法
   useEffect(() => {
     dispatch(fetchChannels())
   }, [dispatch])
