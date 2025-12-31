@@ -3,7 +3,9 @@ const counterStore = createSlice({
   name: 'counter', // 命名空间,必须唯一
   // 初始状态
   initialState: {
-    count: 101
+    count: 101,
+    step: 1,
+    isShow: true
   },
   // 用于创建的 reducer，同步代码
   reducers: {
