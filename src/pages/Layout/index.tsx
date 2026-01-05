@@ -1,24 +1,12 @@
-import { Link, Outlet } from 'react-router-dom'
-import './index.css'
-
+import { Button } from 'antd-mobile'
+import styles from './layout.module.scss'
 export default function Layout() {
   return (
     <div>
-      <header>Layout头部</header>
-      <main>
-        <aside>
-          <Link to="/board" replace>
-            看板
-          </Link>
-          <br />
-          <Link to="/about">关于</Link>
-        </aside>
-        <section>
-          {/* 路由出口 */}
-          <Outlet />
-        </section>
-      </main>
-      <footer>Layout底部</footer>
+      <h1 className={styles.fs30}>Layout</h1>
+      <Button color="success" className={styles['adm-button']}>
+        按钮
+      </Button>
     </div>
   )
 }

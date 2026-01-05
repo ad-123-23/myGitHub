@@ -1,0 +1,41 @@
+@charset "UTF-8";
+* {
+  margin: 0;
+  padding: 0;
+  /* 去除移动端点击高亮 */
+  -webkit-tap-highlight-color: transparent;
+  /* 防止文字选中 */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+input,
+textarea {
+  /* 表单元素允许选中 */
+  user-select: auto;
+  -webkit-user-select: auto;
+}
+
+html {
+  /* 禁止缩放 */
+  touch-action: manipulation;
+  /* 平滑滚动 */
+  scroll-behavior: smooth;
+}
+
+body {
+  /* 抗锯齿渲染 */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* 默认字体 */
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+/* 移除input默认样式 */
+input,
+button,
+textarea {
+  border: 0;
+  outline: none;
+  background: none;
+}
