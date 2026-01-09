@@ -25,6 +25,7 @@
     "react-dom": "^18.2.0",
     "react-redux": "^9.2.0",
     "react-router-dom": "^7.11.0",
+    "react-vant": "^3.3.5",
     "redux-persist": "^6.0.0",
     "sass": "^1.97.1",
     "styled-components": "^6.1.19",

@@ -25,10 +25,6 @@ const store = configureStore({
     })
 })
 
-// 导出类型以供使用
-// export type RootState = ReturnType<typeof store.getState>
-// export type AppDispatch = typeof store.dispatch
-
 export type RootState = ReturnType<typeof store.getState>
 export type AppDispatch = typeof store.dispatch
 

@@ -7,7 +7,11 @@ import { Provider } from 'react-redux'
 import store, { persistor } from './store'
 import { PersistGate } from 'redux-persist/integration/react'
 import 'amfe-flexible'
-// import './index.scss'
+import './index.scss'
+import axios from 'axios'
+
+axios.defaults.baseURL = 'http://localhost:3000'
+
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
